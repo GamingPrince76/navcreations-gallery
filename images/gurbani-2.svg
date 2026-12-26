@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eee4d0"/><stop offset="35%" stop-color="#c9ccc7"/><stop offset="70%" stop-color="#6b808a"/><stop offset="100%" stop-color="#3f525d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#fff8e6" stop-opacity="0.9"/><stop offset="100%" stop-color="#efe3cd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/><stop offset="100%" stop-color="#e5d4b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#water)"/>
+  <circle cx="400" cy="220" r="340" fill="url(#sun)"/>
+  <ellipse cx="400" cy="690" rx="285" ry="62" fill="none" stroke="#d9bc7a" stroke-width="2" opacity="0.5"/>
+  <ellipse cx="400" cy="695" rx="340" ry="85" fill="none" stroke="#d9bc7a" stroke-width="1.5" opacity="0.3"/>
+  <ellipse cx="170" cy="635" rx="110" ry="38" fill="#526868" stroke="#c8ab6e" stroke-width="1.5" opacity="0.85"/>
+  <ellipse cx="645" cy="760" rx="125" ry="44" fill="#465c5d" stroke="#c8ab6e" stroke-width="1.5" opacity="0.88"/>
+  <g transform="translate(400,645)" stroke="#c7a356" stroke-width="2">
+    <path d="M0 40 C-140 30 -210 -40 -175 -95 C-110 -80 -55 -20 0 40 Z" fill="url(#petal)"/>
+    <path d="M0 40 C140 30 210 -40 175 -95 C110 -80 55 -20 0 40 Z" fill="url(#petal)"/>
+    <path d="M0 30 C-115 0 -150 -105 -105 -165 C-50 -125 -20 -45 0 30 Z" fill="url(#petal)"/>
+    <path d="M0 30 C115 0 150 -105 105 -165 C50 -125 20 -45 0 30 Z" fill="url(#petal)"/>
+    <path d="M0 20 C-70 -45 -70 -160 0 -220 C70 -160 70 -45 0 20 Z" fill="#fffdf8"/>
+    <circle cx="0" cy="-28" r="28" fill="#e5be63" stroke="none"/>
+  </g>
+</svg>
