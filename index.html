@@ -54,21 +54,28 @@
     }
     @media (min-width: 768px) { .gallery-screen { padding: 7rem 4rem 5rem; } }
     .artwork-frame {
-      position: relative; display: flex; align-items: center; justify-content: center; padding: 0.75rem;
+      position: relative;
+      display: inline-block;
+      padding: 0.75rem;
       background: var(--bg-surface);
       box-shadow: 0 24px 60px -20px rgba(42,36,30,0.16), 0 4px 16px -4px rgba(42,36,30,0.07), 0 0 0 1px rgba(42,36,30,0.05);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
       cursor: zoom-in;
+      max-width: min(86vw, 520px);
     }
-    @media (min-width: 768px) { .artwork-frame { padding: 1.15rem; } }
+    @media (min-width: 768px) { .artwork-frame { padding: 1.15rem; max-width: min(74vw, 560px); } }
     .artwork-frame:hover {
       transform: translateY(-4px);
       box-shadow: 0 32px 72px -22px rgba(42,36,30,0.22), 0 8px 22px -6px rgba(42,36,30,0.09), 0 0 0 1px rgba(42,36,30,0.07);
     }
     .artwork-img {
-      display: block; max-height: 58svh; max-width: min(82vw, 490px); width: auto; height: auto; object-fit: contain;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 60svh;
+      object-fit: contain;
     }
-    @media (min-width: 1024px) { .artwork-img { max-height: 62svh; max-width: min(74vw, 540px); } }
+    @media (min-width: 1024px) { .artwork-img { max-height: 64svh; } }
     .accent-text { color: var(--accent); }
     .accent-underline { position: relative; }
     .accent-underline::after {
@@ -173,11 +180,11 @@
         </div>
         <div>
           <label for="artTitleInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Painting Title</label>
-          <input id="artTitleInput" type="text" required placeholder="e.g., Golden Dawn over Sarovar" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
+          <input id="artTitleInput" type="text" required placeholder="e.g., Mool Mantar on Handmade Paper" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
         </div>
         <div>
           <label for="artMediumInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Medium / Note (Optional)</label>
-          <input id="artMediumInput" type="text" placeholder="e.g., Acrylic on Canvas" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
+          <input id="artMediumInput" type="text" placeholder="e.g., Hand-painted calligraphy" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
         </div>
         <div>
           <label for="artFileInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Artwork Photo</label>
@@ -200,47 +207,42 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'navdeep_kaur_custom_artworks_v1';
+      const STORAGE_KEY = 'navdeep_kaur_custom_artworks_v2';
       const SECTIONS = [
         {
           id: 'gurbani',
           title: 'ੴ',
           displayClass: 'font-serif text-4xl sm:text-5xl font-normal',
-          subtitle: 'Devotional canvases steeped in stillness, sacred reflection, and warm gold.',
+          subtitle: 'Hand-lettered Gurbani calligraphy painted with devotion on handmade paper and framed editions.',
           artworks: [
-            { id: 'gurbani-1', title: 'Amrit Vela at Harmandir Sahib', medium: 'Acrylic & Gold Leaf on Canvas', src: 'images/gurbani-1.svg', isDefault: true },
-            { id: 'gurbani-2', title: 'Stillness in the Sarovar', medium: 'Acrylic & Antique Gold Shimmer on Canvas', src: 'images/gurbani-2.svg', isDefault: true }
+            { id: 'gurbani-1', title: 'Mool Mantar & Ardas', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'images/gurbani-1.jpg', isDefault: true },
+            { id: 'gurbani-2', title: 'Mool Mantar — Floral Gift Edition', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'images/gurbani-2.jpg', isDefault: true },
+            { id: 'gurbani-3', title: 'MOOL MANTAR on HANDMADE PAPER', medium: 'Hand-Painted on Circular Handmade Paper', src: 'images/gurbani-3.jpg', isDefault: true },
+            { id: 'gurbani-4', title: 'Mool Mantar & Satnam Waheguru', medium: 'Circular Handmade Paper Calligraphy', src: 'images/gurbani-4.jpg', isDefault: true },
+            { id: 'gurbani-5', title: 'Mool Mantar — Lotus Border', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'images/gurbani-5.jpg', isDefault: true },
+            { id: 'gurbani-6', title: 'Mool Mantar — Rose Arch', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'images/gurbani-6.jpg', isDefault: true }
           ]
         },
         {
           id: 'clothing',
           title: 'HAND-PAINTED CLOTHING',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Wearable heirlooms — delicate botanical motifs painted by hand on cotton silk, organza, and Chanderi suits.',
-          artworks: [
-            { id: 'clothing-1', title: 'Blush Peony Organza & Muslin Suit', medium: 'Hand-Painted Cotton Silk & Organza Dupatta', src: 'images/clothing-1.svg', isDefault: true },
-            { id: 'clothing-2', title: 'Terracotta Wildflower Chanderi Suit', medium: 'Hand-Painted Botanical Vines on Chanderi Silk', src: 'images/clothing-2.svg', isDefault: true }
-          ]
+          subtitle: 'Hand-painted Punjabi suits and dupattas crafted with delicate brushwork.',
+          artworks: []
         },
         {
           id: 'acrylic',
           title: 'FLORAL ACRYLIC PAINTINGS',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Textured palette-knife blooms and sunlit botanical studies on linen canvas.',
-          artworks: [
-            { id: 'acrylic-1', title: 'Morning Peonies & Garden Roses', medium: 'Textured Acrylic on Linen Canvas', src: 'images/acrylic-1.svg', isDefault: true },
-            { id: 'acrylic-2', title: 'Sunlit Magnolias in Terracotta', medium: 'Acrylic on Stretched Canvas', src: 'images/acrylic-2.svg', isDefault: true }
-          ]
+          subtitle: 'Botanical and floral acrylic studies painted on canvas.',
+          artworks: []
         },
         {
           id: 'pencil',
           title: 'PENCIL COLOURED ART',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Intimate, patiently layered coloured pencil studies on warm textured drawing paper.',
-          artworks: [
-            { id: 'pencil-1', title: 'Hibiscus & Morning Songbird', medium: 'Coloured Pencil on Warm Bristol Paper', src: 'images/pencil-1.svg', isDefault: true },
-            { id: 'pencil-2', title: 'Heritage Jhumka & Jasmine', medium: 'Coloured Pencil on Fine Textured Paper', src: 'images/pencil-2.svg', isDefault: true }
-          ]
+          subtitle: 'Detailed, patiently layered coloured pencil drawings on paper.',
+          artworks: []
         }
       ];
 
@@ -290,25 +292,35 @@
       function renderHome() {
         setTheme('home');
         const featured = SECTIONS.map((sec, idx) => {
-          const arts = getArtworks(sec.id), lead = arts[0], cnt = `${arts.length} ${arts.length === 1 ? 'painting' : 'paintings'}`;
+          const arts = getArtworks(sec.id);
+          const lead = arts[0];
+          const cnt = arts.length ? `${arts.length} ${arts.length === 1 ? 'painting' : 'paintings'}` : 'Coming soon';
           return `<section class="gallery-screen" data-screen-index="${idx+1}" data-screen-theme="${sec.id}">
             <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center">
               <p class="text-[11px] tracking-[0.22em] uppercase text-[#8A7D6E] mb-6 sm:mb-8">
                 <span class="${sec.id === 'gurbani' ? 'font-serif text-2xl tracking-normal normal-case accent-text align-middle mr-2' : 'accent-text'}">${esc(sec.title)}</span>
                 ${sec.id === 'gurbani' ? '<span class="align-middle">· Gurbani Collection</span>' : ''}
               </p>
-              <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="0" role="button" tabindex="0">
-                <img src="${lead.src}" alt="${esc(lead.title)}" class="artwork-img" />
-              </div>
-              <div class="mt-8 sm:mt-10 max-w-lg">
-                <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
-                <p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(lead.medium)}</p>
-                <div class="mt-6">
-                  <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
-                    <span>Open Section (${cnt})</span><span>→</span>
-                  </button>
+              ${lead ? `
+                <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="0" role="button" tabindex="0">
+                  <img src="${lead.src}" alt="${esc(lead.title)}" class="artwork-img" loading="lazy" />
                 </div>
-              </div>
+                <div class="mt-8 sm:mt-10 max-w-lg">
+                  <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
+                  <p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(lead.medium)}</p>
+                  <div class="mt-6">
+                    <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
+                      <span>Open Section (${cnt})</span><span>→</span>
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <div class="w-full max-w-md py-16 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/65">
+                  <p class="font-serif text-2xl text-[#2A241E]">Original Works Coming Soon</p>
+                  <p class="text-xs text-[#6F6458] mt-2 leading-relaxed">${esc(sec.subtitle)}</p>
+                  <button type="button" data-add-to-section="${sec.id}" class="mt-6 px-5 py-2 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.15em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">+ Add Painting</button>
+                </div>
+              `}
             </div></section>`;
         }).join('');
 
@@ -325,10 +337,11 @@
               <div class="mt-10 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 ${SECTIONS.map((sec, i) => {
                   const c = getArtworks(sec.id).length;
+                  const label = c ? `${c} ${c === 1 ? 'work' : 'works'} →` : 'Soon →';
                   return `<button type="button" data-open-section="${sec.id}" class="group text-left px-5 py-4 rounded-xl border border-[rgba(42,36,30,0.11)] bg-[#FDFBF7]/75 hover:bg-[#FDFBF7] hover:border-[rgba(42,36,30,0.28)] transition-all flex items-center justify-between gap-3">
                     <div><span class="block text-[10px] tracking-[0.2em] text-[#9A8F82] mb-1">0${i+1}</span>
                     <span class="block ${sec.id === 'gurbani' ? 'font-serif text-2xl leading-none text-[#2A241E]' : 'text-xs tracking-[0.15em] uppercase text-[#2A241E] font-medium'}">${esc(sec.title)}</span></div>
-                    <span class="text-[11px] text-[#7A6F63] whitespace-nowrap">${c} ${c === 1 ? 'work' : 'works'} →</span>
+                    <span class="text-[11px] text-[#7A6F63] whitespace-nowrap">${label}</span>
                   </button>`;
                 }).join('')}
               </div>
@@ -347,7 +360,8 @@
         if (idx === -1) return navigate('home');
         const sec = SECTIONS[idx], nextSec = SECTIONS[(idx + 1) % SECTIONS.length], arts = getArtworks(sec.id);
         setTheme(sec.id);
-        const screens = arts.map((art, i) => `<section class="gallery-screen" data-screen-index="${i}" data-screen-theme="${sec.id}">
+
+        const screens = arts.length ? arts.map((art, i) => `<section class="gallery-screen" data-screen-index="${i}" data-screen-theme="${sec.id}">
           <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             ${i === 0 ? `<div class="mb-7 sm:mb-9 flex flex-col items-center">
               <button type="button" data-open-section="home" class="text-[11px] tracking-[0.18em] uppercase text-[#7A6F63] hover:text-[#2A241E] mb-4">← All Sections</button>
@@ -355,7 +369,7 @@
               <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-2 max-w-md">${esc(sec.subtitle)}</p>
             </div>` : `<p class="text-[10px] tracking-[0.24em] uppercase text-[#9A8F82] mb-6">${esc(sec.title)} · ${i+1} / ${arts.length}</p>`}
             <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="${i}" role="button" tabindex="0">
-              <img src="${art.src}" alt="${esc(art.title)}" class="artwork-img" />
+              <img src="${art.src}" alt="${esc(art.title)}" class="artwork-img" loading="lazy" />
             </div>
             <div class="mt-8 sm:mt-10 max-w-lg">
               <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(art.title)}</h2>
@@ -365,7 +379,19 @@
                 ${!art.isDefault ? `<button type="button" data-delete-custom="${sec.id}:${art.id}" class="text-[#A3423C] hover:underline">Remove</button>` : ''}
               </div>
             </div>
-          </div></section>`).join('');
+          </div></section>`).join('') : `
+          <section class="gallery-screen" data-screen-index="0" data-screen-theme="${sec.id}">
+            <div class="w-full max-w-lg mx-auto text-center flex flex-col items-center">
+              <button type="button" data-open-section="home" class="text-[11px] tracking-[0.18em] uppercase text-[#7A6F63] hover:text-[#2A241E] mb-5">← All Sections</button>
+              <h1 class="${sec.displayClass} text-[#2A241E]">${esc(sec.title)}</h1>
+              <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-3 max-w-md">${esc(sec.subtitle)}</p>
+              <div class="mt-10 w-full py-14 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/70">
+                <p class="font-serif text-2xl text-[#2A241E]">Original Paintings Coming Soon</p>
+                <p class="text-xs text-[#7A6F63] mt-2">Upload your photos here to preview them in this section.</p>
+                <button type="button" data-add-to-section="${sec.id}" class="mt-6 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase">+ Add Painting</button>
+              </div>
+            </div>
+          </section>`;
 
         appRoot.innerHTML = `<div class="fade-in-view">${screens}
           <section class="py-20 px-6 text-center border-t border-[rgba(42,36,30,0.08)]">
@@ -378,7 +404,7 @@
               <button type="button" data-add-to-section="${sec.id}" class="px-5 py-2 rounded-full border border-[rgba(42,36,30,0.18)] text-[11px] tracking-[0.14em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7]">+ Add Another Painting Here</button>
             </div>
           </section>${footerHtml()}</div>`;
-        bindDynamic(); setupTracking(arts.length);
+        bindDynamic(); setupTracking(Math.max(1, arts.length));
       }
 
       function bindDynamic() {
