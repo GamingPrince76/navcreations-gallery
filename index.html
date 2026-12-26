@@ -105,10 +105,10 @@
         <button type="button" data-nav-section="pencil" class="nav-pill accent-underline py-1 uppercase">PENCIL COLOURED ART</button>
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
-        <button id="openUploadBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[rgba(42,36,30,0.16)] text-[11px] tracking-[0.12em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span class="hidden sm:inline">Add Painting</span>
-        </button>
+        <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[rgba(42,36,30,0.18)] text-[11px] tracking-[0.12em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          <span>Custom Orders</span>
+        </a>
         <button id="mobileMenuBtn" type="button" aria-label="Open sections menu" aria-expanded="false" class="lg:hidden p-2 rounded-full border border-[rgba(42,36,30,0.14)] text-[#2A241E]">
           <svg id="menuIconOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg id="menuIconClose" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -122,6 +122,9 @@
         <button type="button" data-nav-section="clothing" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">HAND-PAINTED CLOTHING</button>
         <button type="button" data-nav-section="acrylic" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">FLORAL ACRYLIC PAINTINGS</button>
         <button type="button" data-nav-section="pencil" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">PENCIL COLOURED ART</button>
+        <div class="pt-2 border-t border-[rgba(42,36,30,0.08)] flex flex-col gap-2.5">
+          <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="text-xs tracking-[0.16em] uppercase accent-text font-medium py-1">Custom Orders (Instagram DM) →</a>
+        </div>
       </div>
     </div>
   </header>
@@ -149,65 +152,29 @@
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center text-center px-6">
-      <div class="bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[75svh] flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="" class="max-h-[68svh] max-w-[82vw] sm:max-w-[70vw] w-auto h-auto object-contain" />
+      <div class="bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[70svh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="max-h-[64svh] max-w-[82vw] sm:max-w-[70vw] w-auto h-auto object-contain" />
       </div>
-      <div class="mt-6 text-[#F8F4EE]">
-        <p id="lightboxSection" class="text-[11px] tracking-[0.2em] uppercase text-[#C9B48F] mb-1.5"></p>
+      <div class="mt-5 text-[#F8F4EE]">
+        <p id="lightboxSection" class="text-[11px] tracking-[0.2em] uppercase text-[#C9B48F] mb-1"></p>
         <h3 id="lightboxTitle" class="font-serif text-2xl sm:text-3xl font-normal tracking-wide"></h3>
-        <p id="lightboxMedium" class="text-xs sm:text-sm text-[#CFC6B8] mt-1.5 font-light"></p>
+        <p id="lightboxMedium" class="text-xs sm:text-sm text-[#CFC6B8] mt-1 font-light"></p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#F8F4EE] text-[#2A241E] text-[11px] tracking-[0.16em] uppercase hover:bg-white transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+            <span>Buy Now on Instagram</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
-
-  <div id="uploadModal" role="dialog" aria-modal="true" aria-label="Add painting to gallery" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1915]/60 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#FDFBF7] border border-[rgba(42,36,30,0.12)] shadow-2xl p-6 sm:p-7 relative">
-      <button id="uploadCloseBtn" type="button" aria-label="Close dialog" class="absolute top-4 right-4 w-8 h-8 rounded-full text-[#7A6F63] hover:text-[#2A241E] flex items-center justify-center">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <p class="text-[10px] tracking-[0.22em] uppercase accent-text mb-1">Studio Archive</p>
-      <h2 class="font-serif text-2xl text-[#2A241E]">Add a Painting</h2>
-      <p class="text-xs text-[#6F6458] mt-1">Upload one of your own artworks to preview it in any section.</p>
-      <form id="uploadForm" class="mt-5 space-y-4">
-        <div>
-          <label for="artSectionInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Section</label>
-          <select id="artSectionInput" required class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]">
-            <option value="gurbani">ੴ</option>
-            <option value="clothing">HAND-PAINTED CLOTHING</option>
-            <option value="acrylic">FLORAL ACRYLIC PAINTINGS</option>
-            <option value="pencil">PENCIL COLOURED ART</option>
-          </select>
-        </div>
-        <div>
-          <label for="artTitleInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Painting Title</label>
-          <input id="artTitleInput" type="text" required placeholder="e.g., Mool Mantar on Handmade Paper" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
-        </div>
-        <div>
-          <label for="artMediumInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Medium / Note (Optional)</label>
-          <input id="artMediumInput" type="text" placeholder="e.g., Hand-painted calligraphy" class="w-full rounded-lg border border-[rgba(42,36,30,0.16)] bg-[#F8F4EE] px-3.5 py-2.5 text-sm text-[#2A241E]" />
-        </div>
-        <div>
-          <label for="artFileInput" class="block text-[11px] tracking-[0.14em] uppercase text-[#6F6458] mb-1.5">Artwork Photo</label>
-          <input id="artFileInput" type="file" accept="image/*" required class="block w-full text-xs text-[#6F6458] file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border file:border-[rgba(42,36,30,0.18)] file:text-xs file:bg-[#F8F4EE] file:text-[#2A241E] cursor-pointer" />
-          <div id="uploadPreviewWrap" class="hidden mt-3 p-2 rounded-lg bg-[#F8F4EE] border border-[rgba(42,36,30,0.10)] flex items-center gap-3">
-            <img id="uploadPreviewImg" src="" alt="Preview" class="w-12 h-14 object-cover rounded" />
-            <span id="uploadPreviewName" class="text-xs text-[#6F6458] truncate"></span>
-          </div>
-        </div>
-        <p id="uploadError" class="hidden text-xs text-[#A3423C]"></p>
-        <div class="pt-1 flex items-center justify-end gap-2.5">
-          <button id="uploadCancelBtn" type="button" class="px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase text-[#6F6458]">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-xs tracking-[0.14em] uppercase">Add to Section</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'navdeep_kaur_custom_artworks_v2';
+      const IG_PROFILE_URL = 'https://www.instagram.com/_navcreations_?dmpr=Ym1keXNjOTlqamkz&utm_source=qr';
+      const IG_DM_URL = 'https://ig.me/m/_navcreations_';
+      const IG_ICON = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>';
+
       const SECTIONS = [
         {
           id: 'gurbani',
@@ -215,12 +182,12 @@
           displayClass: 'font-serif text-4xl sm:text-5xl font-normal',
           subtitle: 'Hand-lettered Gurbani calligraphy painted with devotion on handmade paper and framed editions.',
           artworks: [
-            { id: 'gurbani-1', title: 'Mool Mantar & Ardas', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-1.jpg', isDefault: true },
-            { id: 'gurbani-2', title: 'Mool Mantar — Floral Gift Edition', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-2.jpg', isDefault: true },
-            { id: 'gurbani-3', title: 'MOOL MANTAR on HANDMADE PAPER', medium: 'Hand-Painted on Circular Handmade Paper', src: 'gurbani-3.jpg', isDefault: true },
-            { id: 'gurbani-4', title: 'Mool Mantar & Satnam Waheguru', medium: 'Circular Handmade Paper Calligraphy', src: 'gurbani-4.jpg', isDefault: true },
-            { id: 'gurbani-5', title: 'Mool Mantar — Lotus Border', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-5.jpg', isDefault: true },
-            { id: 'gurbani-6', title: 'Mool Mantar — Rose Arch', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-6.jpg', isDefault: true }
+            { id: 'gurbani-1', title: 'Mool Mantar & Ardas', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-1.jpg' },
+            { id: 'gurbani-2', title: 'Mool Mantar — Floral Gift Edition', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-2.jpg' },
+            { id: 'gurbani-3', title: 'MOOL MANTAR on HANDMADE PAPER', medium: 'Hand-Painted on Circular Handmade Paper', src: 'gurbani-3.jpg' },
+            { id: 'gurbani-4', title: 'Mool Mantar & Satnam Waheguru', medium: 'Circular Handmade Paper Calligraphy', src: 'gurbani-4.jpg' },
+            { id: 'gurbani-5', title: 'Mool Mantar — Lotus Border', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-5.jpg' },
+            { id: 'gurbani-6', title: 'Mool Mantar — Rose Arch', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-6.jpg' }
           ]
         },
         {
@@ -246,8 +213,7 @@
         }
       ];
 
-      let customArtworks = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch { return {}; } })();
-      let currentView = 'home', activeScreenIndex = 0, screenObserver = null, lightboxItems = [], lightboxIndex = 0, pendingUploadDataUrl = '', toastTimer = null;
+      let currentView = 'home', activeScreenIndex = 0, screenObserver = null, lightboxItems = [], lightboxIndex = 0;
 
       const appRoot = document.getElementById('appRoot');
       const screenDots = document.getElementById('screenDots');
@@ -260,22 +226,8 @@
       const lightboxSection = document.getElementById('lightboxSection');
       const lightboxTitle = document.getElementById('lightboxTitle');
       const lightboxMedium = document.getElementById('lightboxMedium');
-      const uploadModal = document.getElementById('uploadModal');
-      const uploadForm = document.getElementById('uploadForm');
-      const artSectionInput = document.getElementById('artSectionInput');
-      const artTitleInput = document.getElementById('artTitleInput');
-      const artMediumInput = document.getElementById('artMediumInput');
-      const artFileInput = document.getElementById('artFileInput');
-      const uploadPreviewWrap = document.getElementById('uploadPreviewWrap');
-      const uploadPreviewImg = document.getElementById('uploadPreviewImg');
-      const uploadPreviewName = document.getElementById('uploadPreviewName');
-      const uploadError = document.getElementById('uploadError');
-      const toastEl = document.getElementById('toast');
 
-      function saveCustom() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customArtworks)); } catch {} }
-      function getArtworks(id) { const s = SECTIONS.find(x => x.id === id); return s ? [...s.artworks, ...(customArtworks[id] || [])] : []; }
       function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-      function toast(msg) { toastEl.textContent = msg; toastEl.classList.replace('opacity-0','opacity-100'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.replace('opacity-100','opacity-0'), 2800); }
       function setTheme(id) { document.body.setAttribute('data-theme', id || 'home'); }
       function updateNav() { document.querySelectorAll('[data-nav-section]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-nav-section') === currentView)); }
       function closeMobile() { mobileMenu.classList.add('hidden'); mobileMenuBtn.setAttribute('aria-expanded','false'); menuIconOpen.classList.remove('hidden'); menuIconClose.classList.add('hidden'); }
@@ -283,8 +235,11 @@
       function footerHtml() {
         return `<footer class="border-t border-[rgba(42,36,30,0.08)] py-14 px-6 text-center">
           <p class="font-serif text-2xl text-[#2A241E] tracking-wide">Navdeep Kaur</p>
-          <a href="https://www.instagram.com/_navcreations_/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs tracking-[0.18em] text-[#6F6458] hover:text-[#2A241E]">@_navcreations_</a>
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] tracking-[0.16em] text-[#7A6F63]">
+          <a href="${IG_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs tracking-[0.18em] text-[#6F6458] hover:text-[#2A241E]">${IG_ICON}<span>@_navcreations_</span></a>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">${IG_ICON}<span>Buy Now / Custom Orders</span></a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] tracking-[0.16em] text-[#7A6F63]">
             ${SECTIONS.map(s => `<button type="button" data-open-section="${s.id}" class="hover:text-[#2A241E] ${s.id === 'gurbani' ? 'font-serif text-base tracking-normal' : 'uppercase'}">${esc(s.title)}</button>`).join('')}
           </div></footer>`;
       }
@@ -292,7 +247,7 @@
       function renderHome() {
         setTheme('home');
         const featured = SECTIONS.map((sec, idx) => {
-          const arts = getArtworks(sec.id);
+          const arts = sec.artworks;
           const lead = arts[0];
           const cnt = arts.length ? `${arts.length} ${arts.length === 1 ? 'painting' : 'paintings'}` : 'Coming soon';
           return `<section class="gallery-screen" data-screen-index="${idx+1}" data-screen-theme="${sec.id}">
@@ -308,17 +263,22 @@
                 <div class="mt-8 sm:mt-10 max-w-lg">
                   <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
                   <p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(lead.medium)}</p>
-                  <div class="mt-6">
+                  <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
                       <span>Open Section (${cnt})</span><span>→</span>
                     </button>
+                    <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
+                      ${IG_ICON}<span>Buy Now on Instagram</span>
+                    </a>
                   </div>
                 </div>
               ` : `
                 <div class="w-full max-w-md py-16 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/65">
                   <p class="font-serif text-2xl text-[#2A241E]">Original Works Coming Soon</p>
                   <p class="text-xs text-[#6F6458] mt-2 leading-relaxed">${esc(sec.subtitle)}</p>
-                  <button type="button" data-add-to-section="${sec.id}" class="mt-6 px-5 py-2 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.15em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">+ Add Painting</button>
+                  <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
+                    ${IG_ICON}<span>Request a Custom Order</span>
+                  </a>
                 </div>
               `}
             </div></section>`;
@@ -329,14 +289,24 @@
             <div class="max-w-3xl mx-auto text-center flex flex-col items-center">
               <div class="font-serif text-3xl sm:text-4xl accent-text mb-6 select-none">ੴ</div>
               <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.25rem] font-normal tracking-[0.04em] text-[#2A241E] leading-[1.05]">Navdeep Kaur</h1>
-              <a href="https://www.instagram.com/_navcreations_/" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm sm:text-base tracking-[0.2em] text-[#6F6458] hover:text-[#2A241E]">
-                <span>@_navcreations_</span>
+              <a href="${IG_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm sm:text-base tracking-[0.2em] text-[#6F6458] hover:text-[#2A241E] transition-colors">
+                ${IG_ICON}<span>@_navcreations_</span>
               </a>
-              <div class="w-14 h-px bg-[rgba(42,36,30,0.18)] my-10"></div>
+              <div class="w-14 h-px bg-[rgba(42,36,30,0.18)] my-9"></div>
               <p class="text-xs sm:text-sm text-[#6F6458] font-light max-w-md leading-relaxed">A quiet gallery of hand-painted works — presented one piece per screen with room to breathe.</p>
+
+              <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
+                  ${IG_ICON}<span>Buy Now on Instagram</span>
+                </a>
+                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[rgba(42,36,30,0.22)] text-[#2A241E] text-[11px] tracking-[0.16em] uppercase hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
+                  <span>Custom Orders</span><span>→</span>
+                </a>
+              </div>
+
               <div class="mt-10 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 ${SECTIONS.map((sec, i) => {
-                  const c = getArtworks(sec.id).length;
+                  const c = sec.artworks.length;
                   const label = c ? `${c} ${c === 1 ? 'work' : 'works'} →` : 'Soon →';
                   return `<button type="button" data-open-section="${sec.id}" class="group text-left px-5 py-4 rounded-xl border border-[rgba(42,36,30,0.11)] bg-[#FDFBF7]/75 hover:bg-[#FDFBF7] hover:border-[rgba(42,36,30,0.28)] transition-all flex items-center justify-between gap-3">
                     <div><span class="block text-[10px] tracking-[0.2em] text-[#9A8F82] mb-1">0${i+1}</span>
@@ -358,7 +328,7 @@
       function renderSection(id) {
         const idx = SECTIONS.findIndex(s => s.id === id);
         if (idx === -1) return navigate('home');
-        const sec = SECTIONS[idx], nextSec = SECTIONS[(idx + 1) % SECTIONS.length], arts = getArtworks(sec.id);
+        const sec = SECTIONS[idx], nextSec = SECTIONS[(idx + 1) % SECTIONS.length], arts = sec.artworks;
         setTheme(sec.id);
 
         const screens = arts.length ? arts.map((art, i) => `<section class="gallery-screen" data-screen-index="${i}" data-screen-theme="${sec.id}">
@@ -374,10 +344,15 @@
             <div class="mt-8 sm:mt-10 max-w-lg">
               <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(art.title)}</h2>
               ${art.medium ? `<p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(art.medium)}</p>` : ''}
-              <div class="mt-4 flex items-center justify-center gap-4 text-[11px] tracking-[0.16em] uppercase text-[#8A7D6E]">
-                <span>${String(i+1).padStart(2,'0')} / ${String(arts.length).padStart(2,'0')}</span>
-                ${!art.isDefault ? `<button type="button" data-delete-custom="${sec.id}:${art.id}" class="text-[#A3423C] hover:underline">Remove</button>` : ''}
+              <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
+                  ${IG_ICON}<span>Buy Now on Instagram</span>
+                </a>
+                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.15em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
+                  <span>Custom Order</span>
+                </a>
               </div>
+              <p class="mt-4 text-[11px] tracking-[0.16em] uppercase text-[#8A7D6E]">${String(i+1).padStart(2,'0')} / ${String(arts.length).padStart(2,'0')}</p>
             </div>
           </div></section>`).join('') : `
           <section class="gallery-screen" data-screen-index="0" data-screen-theme="${sec.id}">
@@ -387,8 +362,10 @@
               <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-3 max-w-md">${esc(sec.subtitle)}</p>
               <div class="mt-10 w-full py-14 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/70">
                 <p class="font-serif text-2xl text-[#2A241E]">Original Paintings Coming Soon</p>
-                <p class="text-xs text-[#7A6F63] mt-2">Upload your photos here to preview them in this section.</p>
-                <button type="button" data-add-to-section="${sec.id}" class="mt-6 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase">+ Add Painting</button>
+                <p class="text-xs text-[#7A6F63] mt-2">Interested in a bespoke piece? Reach out directly on Instagram DMs.</p>
+                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
+                  ${IG_ICON}<span>Custom Orders on Instagram</span>
+                </a>
               </div>
             </div>
           </section>`;
@@ -401,7 +378,9 @@
               <span class="mt-3 text-[11px] tracking-[0.18em] uppercase text-[#6F6458]">Open Next Section →</span>
             </button>
             <div class="mt-10">
-              <button type="button" data-add-to-section="${sec.id}" class="px-5 py-2 rounded-full border border-[rgba(42,36,30,0.18)] text-[11px] tracking-[0.14em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7]">+ Add Another Painting Here</button>
+              <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.14em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
+                ${IG_ICON}<span>Request a Custom Order on Instagram</span>
+              </a>
             </div>
           </section>${footerHtml()}</div>`;
         bindDynamic(); setupTracking(Math.max(1, arts.length));
@@ -409,16 +388,10 @@
 
       function bindDynamic() {
         appRoot.querySelectorAll('[data-open-section]').forEach(el => el.addEventListener('click', () => navigate(el.getAttribute('data-open-section'))));
-        appRoot.querySelectorAll('[data-add-to-section]').forEach(el => el.addEventListener('click', () => openUpload(el.getAttribute('data-add-to-section'))));
         appRoot.querySelectorAll('[data-lightbox-section]').forEach(el => {
           const fn = () => openLightbox(el.getAttribute('data-lightbox-section'), parseInt(el.getAttribute('data-lightbox-index'),10)||0);
           el.addEventListener('click', fn);
         });
-        appRoot.querySelectorAll('[data-delete-custom]').forEach(el => el.addEventListener('click', () => {
-          const [sid, aid] = el.getAttribute('data-delete-custom').split(':');
-          customArtworks[sid] = (customArtworks[sid] || []).filter(a => a.id !== aid);
-          saveCustom(); renderSection(sid); toast('Artwork removed');
-        }));
       }
 
       function setupTracking(total) {
@@ -452,8 +425,8 @@
       }
 
       function openLightbox(sid, i) {
-        const sec = SECTIONS.find(s => s.id === sid); if (!sec) return;
-        lightboxItems = getArtworks(sid).map(a => ({...a, sectionTitle: sec.title}));
+        const sec = SECTIONS.find(s => s.id === sid); if (!sec || !sec.artworks.length) return;
+        lightboxItems = sec.artworks.map(a => ({...a, sectionTitle: sec.title}));
         lightboxIndex = Math.max(0, Math.min(lightboxItems.length - 1, i));
         renderLightbox(); lightboxModal.classList.replace('hidden','flex'); document.body.style.overflow = 'hidden';
       }
@@ -462,34 +435,12 @@
         lightboxImg.src = it.src; lightboxImg.alt = it.title; lightboxSection.textContent = it.sectionTitle; lightboxTitle.textContent = it.title; lightboxMedium.textContent = it.medium || '';
       }
       function closeLightbox() { lightboxModal.classList.replace('flex','hidden'); document.body.style.overflow = ''; }
-      function openUpload(sec) {
-        uploadForm.reset(); pendingUploadDataUrl = ''; uploadPreviewWrap.classList.add('hidden'); uploadError.classList.add('hidden');
-        if (sec) artSectionInput.value = sec; else if (currentView !== 'home') artSectionInput.value = currentView;
-        uploadModal.classList.replace('hidden','flex'); document.body.style.overflow = 'hidden';
-      }
-      function closeUpload() { uploadModal.classList.replace('flex','hidden'); document.body.style.overflow = ''; }
-
-      artFileInput.addEventListener('change', e => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const r = new FileReader(); r.onload = ev => { pendingUploadDataUrl = ev.target.result; uploadPreviewImg.src = pendingUploadDataUrl; uploadPreviewName.textContent = f.name; uploadPreviewWrap.classList.remove('hidden'); }; r.readAsDataURL(f);
-      });
-      uploadForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const sid = artSectionInput.value, title = artTitleInput.value.trim(), medium = artMediumInput.value.trim();
-        if (!title || !pendingUploadDataUrl) { uploadError.textContent = 'Please provide a title and photo.'; uploadError.classList.remove('hidden'); return; }
-        customArtworks[sid] = customArtworks[sid] || [];
-        customArtworks[sid].push({ id: 'custom-' + Date.now(), title, medium: medium || 'Original Artwork by Navdeep Kaur', src: pendingUploadDataUrl, isDefault: false });
-        saveCustom(); closeUpload(); navigate(sid); toast('Painting added to gallery');
-      });
 
       document.getElementById('brandHomeBtn').addEventListener('click', () => navigate('home'));
       document.querySelectorAll('[data-nav-section]').forEach(b => b.addEventListener('click', () => navigate(b.getAttribute('data-nav-section'))));
       mobileMenuBtn.addEventListener('click', () => { const h = mobileMenu.classList.contains('hidden'); mobileMenu.classList.toggle('hidden', !h); menuIconOpen.classList.toggle('hidden', h); menuIconClose.classList.toggle('hidden', !h); });
       document.getElementById('prevScreenBtn').addEventListener('click', () => scrollToScreen(activeScreenIndex - 1));
       document.getElementById('nextScreenBtn').addEventListener('click', () => scrollToScreen(activeScreenIndex + 1));
-      document.getElementById('openUploadBtn').addEventListener('click', () => openUpload());
-      document.getElementById('uploadCloseBtn').addEventListener('click', closeUpload);
-      document.getElementById('uploadCancelBtn').addEventListener('click', closeUpload);
       document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
       document.getElementById('lightboxPrevBtn').addEventListener('click', () => { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; renderLightbox(); });
       document.getElementById('lightboxNextBtn').addEventListener('click', () => { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); });
@@ -498,7 +449,7 @@
           if (e.key === 'Escape') closeLightbox();
           else if (e.key === 'ArrowLeft') { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; renderLightbox(); }
           else if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); }
-        } else if (!uploadModal.classList.contains('hidden') && e.key === 'Escape') closeUpload();
+        }
       });
       navigate('home');
     })();
