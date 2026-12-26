@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#f6f3eb"/>
+  <g transform="translate(495,380)">
+    <ellipse cx="-65" cy="-45" rx="58" ry="30" fill="#779060" transform="rotate(-35 -65 -45)"/>
+    <ellipse cx="75" cy="75" rx="60" ry="30" fill="#6f8759" transform="rotate(24 75 75)"/>
+    <g fill="#fffdf8" stroke="#c8c2b4" stroke-width="2">
+      <circle cx="-25" cy="-15" r="46"/><circle cx="52" cy="-58" r="42"/><circle cx="72" cy="18" r="44"/><circle cx="-12" cy="65" r="42"/>
+    </g>
+    <circle cx="-25" cy="-15" r="10" fill="#e5c87b"/><circle cx="52" cy="-58" r="9" fill="#e5c87b"/>
+    <circle cx="72" cy="18" r="9" fill="#e5c87b"/><circle cx="-12" cy="65" r="9" fill="#e5c87b"/>
+  </g>
+  <g transform="translate(310,555) rotate(-18)" stroke="#7f5c23" stroke-width="3">
+    <circle cx="0" cy="-220" r="68" fill="#cca04c"/>
+    <circle cx="0" cy="-220" r="24" fill="#e4be6c"/>
+    <line x1="0" y1="-152" x2="0" y2="-112" stroke="#8d6625" stroke-width="7"/>
+    <path d="M-125 65 C-125 -85 -65 -115 0 -115 C65 -115 125 -85 125 65 Z" fill="#c79942"/>
+    <path d="M-122 30 Q0 58 122 30" fill="none" stroke="#f0d38a" stroke-width="5"/>
+    <path d="M-112 -20 Q0 8 112 -20" fill="none" stroke="#f0d38a" stroke-width="4"/>
+    <g fill="#f9f5eb" stroke="#b39a76" stroke-width="1.5">
+      <circle cx="-108" cy="95" r="11"/><circle cx="-72" cy="108" r="11"/><circle cx="-36" cy="115" r="11"/>
+      <circle cx="0" cy="118" r="11"/><circle cx="36" cy="115" r="11"/><circle cx="72" cy="108" r="11"/><circle cx="108" cy="95" r="11"/>
+    </g>
+  </g>
+</svg>
