@@ -105,10 +105,6 @@
         <button type="button" data-nav-section="pencil" class="nav-pill accent-underline py-1 uppercase">PENCIL COLOURED ART</button>
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[rgba(42,36,30,0.18)] text-[11px] tracking-[0.12em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-          <span>Custom Orders</span>
-        </a>
         <button id="mobileMenuBtn" type="button" aria-label="Open sections menu" aria-expanded="false" class="lg:hidden p-2 rounded-full border border-[rgba(42,36,30,0.14)] text-[#2A241E]">
           <svg id="menuIconOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg id="menuIconClose" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -122,9 +118,6 @@
         <button type="button" data-nav-section="clothing" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">HAND-PAINTED CLOTHING</button>
         <button type="button" data-nav-section="acrylic" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">FLORAL ACRYLIC PAINTINGS</button>
         <button type="button" data-nav-section="pencil" class="text-left text-xs tracking-[0.16em] uppercase text-[#2A241E] py-1">PENCIL COLOURED ART</button>
-        <div class="pt-2 border-t border-[rgba(42,36,30,0.08)] flex flex-col gap-2.5">
-          <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="text-xs tracking-[0.16em] uppercase accent-text font-medium py-1">Custom Orders (Instagram DM) →</a>
-        </div>
       </div>
     </div>
   </header>
@@ -152,19 +145,13 @@
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center text-center px-6">
-      <div class="bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[70svh] flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="" class="max-h-[64svh] max-w-[82vw] sm:max-w-[70vw] w-auto h-auto object-contain" />
+      <div class="bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[75svh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="max-h-[68svh] max-w-[82vw] sm:max-w-[70vw] w-auto h-auto object-contain" />
       </div>
       <div class="mt-5 text-[#F8F4EE]">
         <p id="lightboxSection" class="text-[11px] tracking-[0.2em] uppercase text-[#C9B48F] mb-1"></p>
         <h3 id="lightboxTitle" class="font-serif text-2xl sm:text-3xl font-normal tracking-wide"></h3>
         <p id="lightboxMedium" class="text-xs sm:text-sm text-[#CFC6B8] mt-1 font-light"></p>
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <a href="https://ig.me/m/_navcreations_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#F8F4EE] text-[#2A241E] text-[11px] tracking-[0.16em] uppercase hover:bg-white transition-colors">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-            <span>Buy Now on Instagram</span>
-          </a>
-        </div>
       </div>
     </div>
   </div>
@@ -236,8 +223,8 @@
         return `<footer class="border-t border-[rgba(42,36,30,0.08)] py-14 px-6 text-center">
           <p class="font-serif text-2xl text-[#2A241E] tracking-wide">Navdeep Kaur</p>
           <a href="${IG_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs tracking-[0.18em] text-[#6F6458] hover:text-[#2A241E]">${IG_ICON}<span>@_navcreations_</span></a>
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">${IG_ICON}<span>Buy Now / Custom Orders</span></a>
+          <div class="mt-6">
+            <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">${IG_ICON}<span>DM TO ORDER ON @_NAVCREATIONS_</span></a>
           </div>
           <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] tracking-[0.16em] text-[#7A6F63]">
             ${SECTIONS.map(s => `<button type="button" data-open-section="${s.id}" class="hover:text-[#2A241E] ${s.id === 'gurbani' ? 'font-serif text-base tracking-normal' : 'uppercase'}">${esc(s.title)}</button>`).join('')}
@@ -263,22 +250,16 @@
                 <div class="mt-8 sm:mt-10 max-w-lg">
                   <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
                   <p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(lead.medium)}</p>
-                  <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <div class="mt-6">
                     <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
                       <span>Open Section (${cnt})</span><span>→</span>
                     </button>
-                    <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
-                      ${IG_ICON}<span>Buy Now on Instagram</span>
-                    </a>
                   </div>
                 </div>
               ` : `
                 <div class="w-full max-w-md py-16 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/65">
                   <p class="font-serif text-2xl text-[#2A241E]">Original Works Coming Soon</p>
                   <p class="text-xs text-[#6F6458] mt-2 leading-relaxed">${esc(sec.subtitle)}</p>
-                  <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
-                    ${IG_ICON}<span>Request a Custom Order</span>
-                  </a>
                 </div>
               `}
             </div></section>`;
@@ -293,16 +274,10 @@
                 ${IG_ICON}<span>@_navcreations_</span>
               </a>
               <div class="w-14 h-px bg-[rgba(42,36,30,0.18)] my-9"></div>
-              <p class="text-xs sm:text-sm text-[#6F6458] font-light max-w-md leading-relaxed">A quiet gallery of hand-painted works — presented one piece per screen with room to breathe.</p>
 
-              <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
-                  ${IG_ICON}<span>Buy Now on Instagram</span>
-                </a>
-                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[rgba(42,36,30,0.22)] text-[#2A241E] text-[11px] tracking-[0.16em] uppercase hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
-                  <span>Custom Orders</span><span>→</span>
-                </a>
-              </div>
+              <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
+                ${IG_ICON}<span>DM TO ORDER ON @_NAVCREATIONS_</span>
+              </a>
 
               <div class="mt-10 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 ${SECTIONS.map((sec, i) => {
@@ -344,14 +319,6 @@
             <div class="mt-8 sm:mt-10 max-w-lg">
               <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(art.title)}</h2>
               ${art.medium ? `<p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(art.medium)}</p>` : ''}
-              <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
-                  ${IG_ICON}<span>Buy Now on Instagram</span>
-                </a>
-                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.15em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
-                  <span>Custom Order</span>
-                </a>
-              </div>
               <p class="mt-4 text-[11px] tracking-[0.16em] uppercase text-[#8A7D6E]">${String(i+1).padStart(2,'0')} / ${String(arts.length).padStart(2,'0')}</p>
             </div>
           </div></section>`).join('') : `
@@ -362,10 +329,6 @@
               <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-3 max-w-md">${esc(sec.subtitle)}</p>
               <div class="mt-10 w-full py-14 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/70">
                 <p class="font-serif text-2xl text-[#2A241E]">Original Paintings Coming Soon</p>
-                <p class="text-xs text-[#7A6F63] mt-2">Interested in a bespoke piece? Reach out directly on Instagram DMs.</p>
-                <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.15em] uppercase hover:bg-[#433A31] transition-colors">
-                  ${IG_ICON}<span>Custom Orders on Instagram</span>
-                </a>
               </div>
             </div>
           </section>`;
@@ -377,11 +340,6 @@
               <span class="${nextSec.id === 'gurbani' ? 'font-serif text-4xl' : 'font-serif text-2xl sm:text-3xl tracking-[0.1em] uppercase'} text-[#2A241E]">${esc(nextSec.title)}</span>
               <span class="mt-3 text-[11px] tracking-[0.18em] uppercase text-[#6F6458]">Open Next Section →</span>
             </button>
-            <div class="mt-10">
-              <a href="${IG_DM_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.14em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-colors">
-                ${IG_ICON}<span>Request a Custom Order on Instagram</span>
-              </a>
-            </div>
           </section>${footerHtml()}</div>`;
         bindDynamic(); setupTracking(Math.max(1, arts.length));
       }
