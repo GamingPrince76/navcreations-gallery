@@ -151,34 +151,37 @@
       <div class="mt-5 text-[#F8F4EE]">
         <p id="lightboxSection" class="text-[11px] tracking-[0.2em] uppercase text-[#C9B48F] mb-1"></p>
         <h3 id="lightboxTitle" class="font-serif text-2xl sm:text-3xl font-normal tracking-wide"></h3>
-        <p id="lightboxMedium" class="text-xs sm:text-sm text-[#CFC6B8] mt-1 font-light"></p>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
+      const GITHUB_OWNER = 'GamingPrince76';
+      const GITHUB_REPO = 'navcreations-gallery';
+      const GITHUB_BRANCH = 'main';
+      const CACHE_KEY = 'navcreations_gallery_tree_v1';
+      const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i;
+      const HEIC_EXT_RE = /\.(heic|heif)$/i;
+
       const IG_PROFILE_URL = 'https://www.instagram.com/_navcreations_?dmpr=Ym1keXNjOTlqamkz&utm_source=qr';
       const IG_DM_URL = 'https://ig.me/m/_navcreations_';
       const IG_ICON = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>';
 
+      const FALLBACK_PATHS = ["images/gurbani/IMG_5400.jpg", "images/gurbani/IMG_6455.jpg", "images/gurbani/IMG_6468.jpg", "images/gurbani/IMG_6511.jpg", "images/gurbani/IMG_6535.jpg", "images/gurbani/IMG_6943.jpg", "images/gurbani/IMG_6965.jpg", "images/gurbani/IMG_7264.jpg", "images/gurbani/IMG_7301.jpg", "images/gurbani/IMG_7439.PNG", "images/gurbani/IMG_7890.PNG", "images/gurbani/gurbani-1.jpg", "images/gurbani/gurbani-2.jpg", "images/gurbani/gurbani-3.jpg", "images/gurbani/gurbani-4.jpg", "images/gurbani/gurbani-5.jpg", "images/gurbani/gurbani-6.jpg"];
+
       const SECTIONS = [
         {
           id: 'gurbani',
+          folder: 'images/gurbani',
           title: 'ੴ',
           displayClass: 'font-serif text-4xl sm:text-5xl font-normal',
           subtitle: 'Hand-lettered Gurbani calligraphy painted with devotion on handmade paper and framed editions.',
-          artworks: [
-            { id: 'gurbani-1', title: 'Mool Mantar & Ardas', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-1.jpg' },
-            { id: 'gurbani-2', title: 'Mool Mantar — Floral Gift Edition', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-2.jpg' },
-            { id: 'gurbani-3', title: 'MOOL MANTAR on HANDMADE PAPER', medium: 'Hand-Painted on Circular Handmade Paper', src: 'gurbani-3.jpg' },
-            { id: 'gurbani-4', title: 'Mool Mantar & Satnam Waheguru', medium: 'Circular Handmade Paper Calligraphy', src: 'gurbani-4.jpg' },
-            { id: 'gurbani-5', title: 'Mool Mantar — Lotus Border', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-5.jpg' },
-            { id: 'gurbani-6', title: 'Mool Mantar — Rose Arch', medium: 'Hand-Painted Framed Gurbani Calligraphy', src: 'gurbani-6.jpg' }
-          ]
+          artworks: []
         },
         {
           id: 'clothing',
+          folder: 'images/hand-painted-clothing',
           title: 'HAND-PAINTED CLOTHING',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
           subtitle: 'Hand-painted Punjabi suits and dupattas crafted with delicate brushwork.',
@@ -186,6 +189,7 @@
         },
         {
           id: 'acrylic',
+          folder: 'images/floral-acrylic-paintings',
           title: 'FLORAL ACRYLIC PAINTINGS',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
           subtitle: 'Botanical and floral acrylic studies painted on canvas.',
@@ -193,6 +197,7 @@
         },
         {
           id: 'pencil',
+          folder: 'images/pencil-coloured-art',
           title: 'PENCIL COLOURED ART',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
           subtitle: 'Detailed, patiently layered coloured pencil drawings on paper.',
@@ -201,6 +206,9 @@
       ];
 
       let currentView = 'home', activeScreenIndex = 0, screenObserver = null, lightboxItems = [], lightboxIndex = 0;
+      let lastPathsSignature = '';
+      const heicBlobCache = new Map();
+      let heic2anyLoader = null;
 
       const appRoot = document.getElementById('appRoot');
       const screenDots = document.getElementById('screenDots');
@@ -212,12 +220,90 @@
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxSection = document.getElementById('lightboxSection');
       const lightboxTitle = document.getElementById('lightboxTitle');
-      const lightboxMedium = document.getElementById('lightboxMedium');
 
       function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
       function setTheme(id) { document.body.setAttribute('data-theme', id || 'home'); }
       function updateNav() { document.querySelectorAll('[data-nav-section]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-nav-section') === currentView)); }
       function closeMobile() { mobileMenu.classList.add('hidden'); mobileMenuBtn.setAttribute('aria-expanded','false'); menuIconOpen.classList.remove('hidden'); menuIconClose.classList.add('hidden'); }
+
+      function filenameToTitle(path) {
+        const filename = path.split('/').pop() || path;
+        return filename.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function populateSections(paths) {
+        const valid = (Array.isArray(paths) ? paths : []).filter(p => {
+          const base = (p.split('/').pop() || '');
+          return base && !base.startsWith('.') && IMAGE_EXT_RE.test(base);
+        });
+        const sig = valid.slice().sort().join('|');
+        if (sig === lastPathsSignature && lastPathsSignature !== '') return false;
+        lastPathsSignature = sig;
+
+        SECTIONS.forEach(sec => {
+          const prefix = sec.folder + '/';
+          const matched = valid
+            .filter(p => p.startsWith(prefix))
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+          sec.artworks = matched.map((p, idx) => ({
+            id: `${sec.id}-${idx + 1}`,
+            title: filenameToTitle(p),
+            src: encodeURI(p),
+            isHeic: HEIC_EXT_RE.test(p)
+          }));
+        });
+        return true;
+      }
+
+      function loadHeic2Any() {
+        if (window.heic2any) return Promise.resolve(window.heic2any);
+        if (!heic2anyLoader) {
+          heic2anyLoader = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+            s.onload = () => resolve(window.heic2any);
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+        return heic2anyLoader;
+      }
+
+      async function decodeHeicIntoImg(imgEl, srcUrl) {
+        if (imgEl.dataset.heicTried === '1') return;
+        imgEl.dataset.heicTried = '1';
+        try {
+          if (heicBlobCache.has(srcUrl)) {
+            imgEl.src = heicBlobCache.get(srcUrl);
+            return;
+          }
+          const [heic2anyFn, resp] = await Promise.all([loadHeic2Any(), fetch(srcUrl)]);
+          if (!resp.ok || !heic2anyFn) return;
+          const blob = await resp.blob();
+          const out = await heic2anyFn({ blob, toType: 'image/jpeg', quality: 0.86 });
+          const finalBlob = Array.isArray(out) ? out[0] : out;
+          const objUrl = URL.createObjectURL(finalBlob);
+          heicBlobCache.set(srcUrl, objUrl);
+          imgEl.src = objUrl;
+        } catch (e) { /* keep graceful fallback */ }
+      }
+
+      async function syncFromGitHub() {
+        try {
+          const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
+          const resp = await fetch(url, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || !Array.isArray(data.tree)) return;
+          const paths = data.tree
+            .filter(item => item.type === 'blob' && item.path && item.path.startsWith('images/'))
+            .map(item => item.path);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(paths)); } catch (_) {}
+          if (populateSections(paths)) {
+            if (currentView === 'home') renderHome(); else renderSection(currentView);
+          }
+        } catch (_) { /* fallback already rendered */ }
+      }
 
       function footerHtml() {
         return `<footer class="border-t border-[rgba(42,36,30,0.08)] py-14 px-6 text-center">
@@ -245,11 +331,10 @@
               </p>
               ${lead ? `
                 <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="0" role="button" tabindex="0">
-                  <img src="${lead.src}" alt="${esc(lead.title)}" class="artwork-img" loading="lazy" />
+                  <img src="${heicBlobCache.get(lead.src) || lead.src}" alt="${esc(lead.title)}" class="artwork-img" loading="lazy" ${lead.isHeic ? `data-heic-src="${lead.src}"` : ''} />
                 </div>
                 <div class="mt-8 sm:mt-10 max-w-lg">
                   <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
-                  <p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(lead.medium)}</p>
                   <div class="mt-6">
                     <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
                       <span>Open Section (${cnt})</span><span>→</span>
@@ -314,11 +399,10 @@
               <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-2 max-w-md">${esc(sec.subtitle)}</p>
             </div>` : `<p class="text-[10px] tracking-[0.24em] uppercase text-[#9A8F82] mb-6">${esc(sec.title)} · ${i+1} / ${arts.length}</p>`}
             <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="${i}" role="button" tabindex="0">
-              <img src="${art.src}" alt="${esc(art.title)}" class="artwork-img" loading="lazy" />
+              <img src="${heicBlobCache.get(art.src) || art.src}" alt="${esc(art.title)}" class="artwork-img" loading="lazy" ${art.isHeic ? `data-heic-src="${art.src}"` : ''} />
             </div>
             <div class="mt-8 sm:mt-10 max-w-lg">
               <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(art.title)}</h2>
-              ${art.medium ? `<p class="text-xs text-[#7A6F63] mt-1.5 tracking-wide font-light">${esc(art.medium)}</p>` : ''}
               <p class="mt-4 text-[11px] tracking-[0.16em] uppercase text-[#8A7D6E]">${String(i+1).padStart(2,'0')} / ${String(arts.length).padStart(2,'0')}</p>
             </div>
           </div></section>`).join('') : `
@@ -349,6 +433,10 @@
         appRoot.querySelectorAll('[data-lightbox-section]').forEach(el => {
           const fn = () => openLightbox(el.getAttribute('data-lightbox-section'), parseInt(el.getAttribute('data-lightbox-index'),10)||0);
           el.addEventListener('click', fn);
+        });
+        appRoot.querySelectorAll('img[data-heic-src]').forEach(img => {
+          const orig = img.getAttribute('data-heic-src');
+          img.addEventListener('error', () => decodeHeicIntoImg(img, orig));
         });
       }
 
@@ -390,7 +478,16 @@
       }
       function renderLightbox() {
         const it = lightboxItems[lightboxIndex]; if (!it) return;
-        lightboxImg.src = it.src; lightboxImg.alt = it.title; lightboxSection.textContent = it.sectionTitle; lightboxTitle.textContent = it.title; lightboxMedium.textContent = it.medium || '';
+        lightboxImg.dataset.heicTried = '0';
+        lightboxImg.src = heicBlobCache.get(it.src) || it.src;
+        lightboxImg.alt = it.title;
+        lightboxSection.textContent = it.sectionTitle;
+        lightboxTitle.textContent = it.title;
+        if (it.isHeic) {
+          lightboxImg.onerror = () => decodeHeicIntoImg(lightboxImg, it.src);
+        } else {
+          lightboxImg.onerror = null;
+        }
       }
       function closeLightbox() { lightboxModal.classList.replace('flex','hidden'); document.body.style.overflow = ''; }
 
@@ -409,7 +506,16 @@
           else if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); }
         }
       });
+
+      // Hydrate immediately from cache or fallback, then live-sync from GitHub folders
+      let initialPaths = FALLBACK_PATHS;
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (Array.isArray(cached) && cached.length) initialPaths = cached;
+      } catch (_) {}
+      populateSections(initialPaths);
       navigate('home');
+      syncFromGitHub();
     })();
   </script>
 </body>
