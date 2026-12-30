@@ -37,6 +37,9 @@
       transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     body[data-theme="home"] { --bg-canvas: #F8F4EE; --accent: #9C7A3C; }
     body[data-theme="gurbani"] { --bg-canvas: #F7F2E7; --accent: #9A7730; }
@@ -62,20 +65,43 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
       cursor: zoom-in;
       max-width: min(86vw, 520px);
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     @media (min-width: 768px) { .artwork-frame { padding: 1.15rem; max-width: min(74vw, 560px); } }
     .artwork-frame:hover {
       transform: translateY(-4px);
       box-shadow: 0 32px 72px -22px rgba(42,36,30,0.22), 0 8px 22px -6px rgba(42,36,30,0.09), 0 0 0 1px rgba(42,36,30,0.07);
     }
-    .artwork-img {
+    .artwork-img, #lightboxImg {
       display: block;
       width: 100%;
       height: auto;
       max-height: 60svh;
       object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
+    #lightboxImg {
+      width: auto;
+      max-height: 66svh;
+      max-width: 82vw;
+    }
+    @media (min-width: 640px) { #lightboxImg { max-width: 70vw; } }
     @media (min-width: 1024px) { .artwork-img { max-height: 64svh; } }
+    .artwork-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
     .accent-text { color: var(--accent); }
     .accent-underline { position: relative; }
     .accent-underline::after {
@@ -89,6 +115,7 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     .dot-btn { width: 7px; height: 7px; border-radius: 9999px; background-color: rgba(42,36,30,0.2); transition: all 0.3s ease; }
     .dot-btn.is-active { height: 22px; background-color: var(--accent); }
+    @media print { body { display: none !important; } }
   </style>
 </head>
 <body data-theme="home" class="paper-grain min-h-screen selection:bg-[#E7DCC9] selection:text-[#2A241E]">
@@ -145,22 +172,30 @@
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center text-center px-6">
-      <div class="bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[75svh] flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="" class="max-h-[68svh] max-w-[82vw] sm:max-w-[70vw] w-auto h-auto object-contain" />
+      <div class="relative bg-[#FDFBF7] p-2.5 sm:p-4 shadow-2xl max-h-[72svh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" draggable="false" />
+        <div class="artwork-shield" aria-hidden="true"></div>
       </div>
-      <div class="mt-5 text-[#F8F4EE]">
+      <div class="mt-5 text-[#F8F4EE] flex flex-col items-center">
         <p id="lightboxSection" class="text-[11px] tracking-[0.2em] uppercase text-[#C9B48F] mb-1"></p>
         <h3 id="lightboxTitle" class="font-serif text-2xl sm:text-3xl font-normal tracking-wide"></h3>
+        <button id="lightboxBuyBtn" type="button" class="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FDFBF7] text-[#2A241E] text-[11px] tracking-[0.16em] uppercase hover:bg-[#E7DCC9] transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          <span>Buy Now</span>
+        </button>
       </div>
     </div>
   </div>
+
+  <div id="copyToast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-[#2A241E] text-[#FDFBF7] text-xs tracking-wide px-5 py-3 rounded-full shadow-xl whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <script>
     (function () {
       const GITHUB_OWNER = 'GamingPrince76';
       const GITHUB_REPO = 'navcreations-gallery';
       const GITHUB_BRANCH = 'main';
-      const CACHE_KEY = 'navcreations_gallery_tree_v1';
+      const SITE_BASE_URL = 'https://gamingprince76.github.io/navcreations-gallery/';
+      const CACHE_KEY = 'navcreations_gallery_tree_v2';
       const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i;
       const HEIC_EXT_RE = /\.(heic|heif)$/i;
 
@@ -168,7 +203,7 @@
       const IG_DM_URL = 'https://ig.me/m/_navcreations_';
       const IG_ICON = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>';
 
-      const FALLBACK_PATHS = ["images/gurbani/IMG_5400.jpg", "images/gurbani/IMG_6455.jpg", "images/gurbani/IMG_6468.jpg", "images/gurbani/IMG_6511.jpg", "images/gurbani/IMG_6535.jpg", "images/gurbani/IMG_6943.jpg", "images/gurbani/IMG_6965.jpg", "images/gurbani/IMG_7264.jpg", "images/gurbani/IMG_7301.jpg", "images/gurbani/IMG_7439.PNG", "images/gurbani/IMG_7890.PNG", "images/gurbani/gurbani-1.jpg", "images/gurbani/gurbani-2.jpg", "images/gurbani/gurbani-3.jpg", "images/gurbani/gurbani-4.jpg", "images/gurbani/gurbani-5.jpg", "images/gurbani/gurbani-6.jpg"];
+      const FALLBACK_PATHS = ["images/floral-acrylic-paintings/CAT ON HANDMADE PAPER.jpg", "images/floral-acrylic-paintings/FLORAL ART on HANDMADE PAPER.jpg", "images/gurbani/ \u2728.jpg", "images/gurbani/ARDAAS.jpg", "images/gurbani/MOOL MANTAR .jpg", "images/gurbani/MOOL MANTAR Framed.jpg", "images/gurbani/MOOL MANTAR and ARDAAS Framed.PNG", "images/gurbani/MOOL MANTAR on HANDMADE PAPER using Mango Leaves.jpg", "images/gurbani/MOOL MANTAR on HANDMADE PAPER.jpg", "images/gurbani/MOOL MANTAR\u2728.PNG", "images/gurbani/SAAHE CHITHI -Handpainted.jpg", "images/gurbani/SAAHE CHITHI.jpg", "images/hand-painted-clothing/Crepe with Organza Dupatta- HandPainted.jpg", "images/hand-painted-clothing/Floral Design on Shirt and Bottom with Tie-Dye Dupatta.jpg", "images/hand-painted-clothing/Floral Handpainted Georgette Suit.heic", "images/hand-painted-clothing/Georgette Suit HandPainted-1.jpg", "images/hand-painted-clothing/Georgette Suit Handpainted.jpg", "images/hand-painted-clothing/Handpainted Kora Cotton with Dupatta.jpg", "images/hand-painted-clothing/Kora Cotton Suit.jpg", "images/hand-painted-clothing/Organza Dupatta.jpg", "images/hand-painted-clothing/Punjabi Suits.heic", "images/hand-painted-clothing/RUMALA SAHIB.heic", "images/hand-painted-clothing/Suit and Dupatta With Water-effect.JPG", "images/hand-painted-clothing/\u2728.heic"];
 
       const SECTIONS = [
         {
@@ -176,7 +211,6 @@
           folder: 'images/gurbani',
           title: 'ੴ',
           displayClass: 'font-serif text-4xl sm:text-5xl font-normal',
-          subtitle: 'Hand-lettered Gurbani calligraphy painted with devotion on handmade paper and framed editions.',
           artworks: []
         },
         {
@@ -184,7 +218,6 @@
           folder: 'images/hand-painted-clothing',
           title: 'HAND-PAINTED CLOTHING',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Hand-painted Punjabi suits and dupattas crafted with delicate brushwork.',
           artworks: []
         },
         {
@@ -192,7 +225,6 @@
           folder: 'images/floral-acrylic-paintings',
           title: 'FLORAL ACRYLIC PAINTINGS',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Botanical and floral acrylic studies painted on canvas.',
           artworks: []
         },
         {
@@ -200,13 +232,13 @@
           folder: 'images/pencil-coloured-art',
           title: 'PENCIL COLOURED ART',
           displayClass: 'font-serif text-2xl sm:text-4xl tracking-[0.12em] font-normal uppercase',
-          subtitle: 'Detailed, patiently layered coloured pencil drawings on paper.',
           artworks: []
         }
       ];
 
       let currentView = 'home', activeScreenIndex = 0, screenObserver = null, lightboxItems = [], lightboxIndex = 0;
       let lastPathsSignature = '';
+      let toastTimer = null;
       const heicBlobCache = new Map();
       let heic2anyLoader = null;
 
@@ -220,11 +252,78 @@
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxSection = document.getElementById('lightboxSection');
       const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxBuyBtn = document.getElementById('lightboxBuyBtn');
+      const copyToast = document.getElementById('copyToast');
+
+      // Download deterrence: disable right-click, drag, and save/print/source shortcuts
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('dragstart', e => {
+        if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.artwork-frame'))) e.preventDefault();
+      });
+      document.addEventListener('keydown', e => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (mod && ['s', 'u', 'p'].includes((e.key || '').toLowerCase())) {
+          e.preventDefault();
+        }
+      });
 
       function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
       function setTheme(id) { document.body.setAttribute('data-theme', id || 'home'); }
       function updateNav() { document.querySelectorAll('[data-nav-section]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-nav-section') === currentView)); }
       function closeMobile() { mobileMenu.classList.add('hidden'); mobileMenuBtn.setAttribute('aria-expanded','false'); menuIconOpen.classList.remove('hidden'); menuIconClose.classList.add('hidden'); }
+
+      function showToast(msg) {
+        copyToast.textContent = msg;
+        copyToast.classList.remove('opacity-0', 'translate-y-2');
+        copyToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          copyToast.classList.remove('opacity-100', 'translate-y-0');
+          copyToast.classList.add('opacity-0', 'translate-y-2');
+        }, 3200);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      function getPaintingShareUrl(secId, art) {
+        const base = window.location.origin && window.location.origin.startsWith('http')
+          ? (window.location.origin + window.location.pathname)
+          : SITE_BASE_URL;
+        return `${base}#${secId}/${encodeURIComponent(art.filename)}`;
+      }
+
+      function handleBuyNow(secId, artIdx) {
+        const sec = SECTIONS.find(s => s.id === secId);
+        if (!sec || !sec.artworks[artIdx]) return;
+        const art = sec.artworks[artIdx];
+        const paintingLink = getPaintingShareUrl(secId, art);
+        const dmMessage = `Hi! I'd like to buy "${art.title}" — ${paintingLink}`;
+        copyToClipboard(dmMessage);
+        showToast('Painting link copied — paste in Instagram DM');
+        const dmUrl = `${IG_DM_URL}?text=${encodeURIComponent(dmMessage)}`;
+        const w = window.open(dmUrl, '_blank', 'noopener,noreferrer');
+        if (!w) window.location.href = dmUrl;
+      }
 
       function filenameToTitle(path) {
         const filename = path.split('/').pop() || path;
@@ -247,6 +346,7 @@
             .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
           sec.artworks = matched.map((p, idx) => ({
             id: `${sec.id}-${idx + 1}`,
+            filename: p.split('/').pop(),
             title: filenameToTitle(p),
             src: encodeURI(p),
             isHeic: HEIC_EXT_RE.test(p)
@@ -285,7 +385,28 @@
           const objUrl = URL.createObjectURL(finalBlob);
           heicBlobCache.set(srcUrl, objUrl);
           imgEl.src = objUrl;
-        } catch (e) { /* keep graceful fallback */ }
+        } catch (e) {}
+      }
+
+      function applyDeepLinkIfPresent() {
+        const raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return false;
+        const slash = raw.indexOf('/');
+        const secId = slash === -1 ? raw : raw.slice(0, slash);
+        const fname = slash === -1 ? '' : decodeURIComponent(raw.slice(slash + 1));
+        const sec = SECTIONS.find(s => s.id === secId);
+        if (!sec) return false;
+        currentView = sec.id;
+        closeMobile();
+        updateNav();
+        renderSection(sec.id);
+        if (fname) {
+          const idx = sec.artworks.findIndex(a => a.filename === fname);
+          if (idx >= 0) {
+            setTimeout(() => scrollToScreen(idx), 80);
+          }
+        }
+        return true;
       }
 
       async function syncFromGitHub() {
@@ -300,9 +421,11 @@
             .map(item => item.path);
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(paths)); } catch (_) {}
           if (populateSections(paths)) {
-            if (currentView === 'home') renderHome(); else renderSection(currentView);
+            if (!applyDeepLinkIfPresent()) {
+              if (currentView === 'home') renderHome(); else renderSection(currentView);
+            }
           }
-        } catch (_) { /* fallback already rendered */ }
+        } catch (_) {}
       }
 
       function footerHtml() {
@@ -331,11 +454,15 @@
               </p>
               ${lead ? `
                 <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="0" role="button" tabindex="0">
-                  <img src="${heicBlobCache.get(lead.src) || lead.src}" alt="${esc(lead.title)}" class="artwork-img" loading="lazy" ${lead.isHeic ? `data-heic-src="${lead.src}"` : ''} />
+                  <img src="${heicBlobCache.get(lead.src) || lead.src}" alt="${esc(lead.title)}" class="artwork-img" loading="lazy" draggable="false" ${lead.isHeic ? `data-heic-src="${lead.src}"` : ''} />
+                  <div class="artwork-shield" aria-hidden="true"></div>
                 </div>
-                <div class="mt-8 sm:mt-10 max-w-lg">
+                <div class="mt-8 sm:mt-10 max-w-lg flex flex-col items-center">
                   <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(lead.title)}</h2>
-                  <div class="mt-6">
+                  <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" data-buy-section="${sec.id}" data-buy-index="0" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
+                      ${IG_ICON}<span>Buy Now</span>
+                    </button>
                     <button type="button" data-open-section="${sec.id}" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-[rgba(42,36,30,0.2)] text-[11px] tracking-[0.18em] uppercase text-[#2A241E] hover:bg-[#2A241E] hover:text-[#FDFBF7] transition-all">
                       <span>Open Section (${cnt})</span><span>→</span>
                     </button>
@@ -344,7 +471,6 @@
               ` : `
                 <div class="w-full max-w-md py-16 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/65">
                   <p class="font-serif text-2xl text-[#2A241E]">Original Works Coming Soon</p>
-                  <p class="text-xs text-[#6F6458] mt-2 leading-relaxed">${esc(sec.subtitle)}</p>
                 </div>
               `}
             </div></section>`;
@@ -396,13 +522,16 @@
             ${i === 0 ? `<div class="mb-7 sm:mb-9 flex flex-col items-center">
               <button type="button" data-open-section="home" class="text-[11px] tracking-[0.18em] uppercase text-[#7A6F63] hover:text-[#2A241E] mb-4">← All Sections</button>
               <h1 class="${sec.displayClass} text-[#2A241E]">${esc(sec.title)}</h1>
-              <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-2 max-w-md">${esc(sec.subtitle)}</p>
             </div>` : `<p class="text-[10px] tracking-[0.24em] uppercase text-[#9A8F82] mb-6">${esc(sec.title)} · ${i+1} / ${arts.length}</p>`}
             <div class="artwork-frame" data-lightbox-section="${sec.id}" data-lightbox-index="${i}" role="button" tabindex="0">
-              <img src="${heicBlobCache.get(art.src) || art.src}" alt="${esc(art.title)}" class="artwork-img" loading="lazy" ${art.isHeic ? `data-heic-src="${art.src}"` : ''} />
+              <img src="${heicBlobCache.get(art.src) || art.src}" alt="${esc(art.title)}" class="artwork-img" loading="lazy" draggable="false" ${art.isHeic ? `data-heic-src="${art.src}"` : ''} />
+              <div class="artwork-shield" aria-hidden="true"></div>
             </div>
-            <div class="mt-8 sm:mt-10 max-w-lg">
+            <div class="mt-8 sm:mt-10 max-w-lg flex flex-col items-center">
               <h2 class="font-serif text-2xl sm:text-3xl text-[#2A241E] font-normal tracking-wide">${esc(art.title)}</h2>
+              <button type="button" data-buy-section="${sec.id}" data-buy-index="${i}" class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2A241E] text-[#FDFBF7] text-[11px] tracking-[0.16em] uppercase hover:bg-[#433A31] transition-colors">
+                ${IG_ICON}<span>Buy Now</span>
+              </button>
               <p class="mt-4 text-[11px] tracking-[0.16em] uppercase text-[#8A7D6E]">${String(i+1).padStart(2,'0')} / ${String(arts.length).padStart(2,'0')}</p>
             </div>
           </div></section>`).join('') : `
@@ -410,7 +539,6 @@
             <div class="w-full max-w-lg mx-auto text-center flex flex-col items-center">
               <button type="button" data-open-section="home" class="text-[11px] tracking-[0.18em] uppercase text-[#7A6F63] hover:text-[#2A241E] mb-5">← All Sections</button>
               <h1 class="${sec.displayClass} text-[#2A241E]">${esc(sec.title)}</h1>
-              <p class="text-xs sm:text-sm text-[#6F6458] font-light mt-3 max-w-md">${esc(sec.subtitle)}</p>
               <div class="mt-10 w-full py-14 px-8 rounded-2xl border border-dashed border-[rgba(42,36,30,0.18)] bg-[#FDFBF7]/70">
                 <p class="font-serif text-2xl text-[#2A241E]">Original Paintings Coming Soon</p>
               </div>
@@ -433,6 +561,9 @@
         appRoot.querySelectorAll('[data-lightbox-section]').forEach(el => {
           const fn = () => openLightbox(el.getAttribute('data-lightbox-section'), parseInt(el.getAttribute('data-lightbox-index'),10)||0);
           el.addEventListener('click', fn);
+        });
+        appRoot.querySelectorAll('[data-buy-section]').forEach(el => {
+          el.addEventListener('click', () => handleBuyNow(el.getAttribute('data-buy-section'), parseInt(el.getAttribute('data-buy-index'),10)||0));
         });
         appRoot.querySelectorAll('img[data-heic-src]').forEach(img => {
           const orig = img.getAttribute('data-heic-src');
@@ -466,13 +597,16 @@
 
       function navigate(view) {
         currentView = view || 'home'; closeMobile(); updateNav();
+        if (history.replaceState && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname);
+        }
         if (currentView === 'home') renderHome(); else renderSection(currentView);
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       function openLightbox(sid, i) {
         const sec = SECTIONS.find(s => s.id === sid); if (!sec || !sec.artworks.length) return;
-        lightboxItems = sec.artworks.map(a => ({...a, sectionTitle: sec.title}));
+        lightboxItems = sec.artworks.map((a, idx) => ({...a, sectionId: sec.id, sectionIndex: idx, sectionTitle: sec.title}));
         lightboxIndex = Math.max(0, Math.min(lightboxItems.length - 1, i));
         renderLightbox(); lightboxModal.classList.replace('hidden','flex'); document.body.style.overflow = 'hidden';
       }
@@ -499,6 +633,10 @@
       document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
       document.getElementById('lightboxPrevBtn').addEventListener('click', () => { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; renderLightbox(); });
       document.getElementById('lightboxNextBtn').addEventListener('click', () => { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); });
+      lightboxBuyBtn.addEventListener('click', () => {
+        const it = lightboxItems[lightboxIndex];
+        if (it) handleBuyNow(it.sectionId, it.sectionIndex);
+      });
       document.addEventListener('keydown', e => {
         if (!lightboxModal.classList.contains('hidden')) {
           if (e.key === 'Escape') closeLightbox();
@@ -506,6 +644,7 @@
           else if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); }
         }
       });
+      window.addEventListener('hashchange', applyDeepLinkIfPresent);
 
       // Hydrate immediately from cache or fallback, then live-sync from GitHub folders
       let initialPaths = FALLBACK_PATHS;
@@ -514,7 +653,9 @@
         if (Array.isArray(cached) && cached.length) initialPaths = cached;
       } catch (_) {}
       populateSections(initialPaths);
-      navigate('home');
+      if (!applyDeepLinkIfPresent()) {
+        navigate('home');
+      }
       syncFromGitHub();
     })();
   </script>
